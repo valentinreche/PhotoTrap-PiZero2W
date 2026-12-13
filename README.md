@@ -33,4 +33,42 @@ As I am seeking the Embedded Systems major and I was the most enthusiastic about
 |Waterproof box, seals, straps | Enclosure and mounting |
 
 ### Assembly
+flowchart LR
+    BAT[Battery] --> PI[Raspberry Pi Zero 2 W]
+    PIR[HC-SR501 PIR sensor] -->|GPIO| PI
+    CAM[IR camera] --> PI
+    BTN[Buttons] -->|GPIO| PI
+    PI <--> GSM[GSM module]
+
+### How it works
+When powered on, the PhotoTrap launches photo-trap.py, which takes the photos with motion-detection, sends the SMS and posts them on the discord webhook. Pressing the second button starts a Flask server hosting the photo managment page.
+flowchart TD
+    A([Waiting]) --> B{Motion?}
+    B -->|no| A
+    B -->|yes| C[Take a photo]
+    C --> D[(SD card)]
+    D --> E[Notify: Discord / SMS]
+    E --> A
+
+If no sim is connected, messages won't be sent. If no internet connection is established, the server will not launch, and the discord webhook post will not work. It is handled so has the programm can still run efficiently without problems. The sms and discord messages are not buffered, they are sent or not, so if there is no connection for an entire week (very usual for a phototrap in a forest case), establishing a new connection will not flood with messages.
+
+To keep the ReadMe simple, the precise description of every components functionment and the code and installation itself is done in the HARDWARE.md and FIRMWARE.md
+
+### Timetable
+
+--- faire un gantt avec mermaid ---
+We started the project early on, but we had a long period of getting the project rolling and choosing the components, after that we needed to receive them, by the school bias. We only started working in the project very late, so my work was almost done all at once, in two weeks, the first one early on, where I could experience all the issues I will go over below, and the second week about monthes later, where I figured out a way to solve them and developped the rests of the features. As we took down one of the problems, it was too late to order another component to build the final version, which ended up having us to rethink our feature (further details in the [Challenges](#challenges) section)
+
+### Conclusions
+
+##### Comparisons with camera traps on the market
+
+While it is difficult to beat the market photo traps in terms of price with the existence of platforms like AliExpress, we still managed to add some features that aren't present on most of them.
+--- tableau market pt vs our pt + stats si on en a ---
+
+##### Challenges
+
+I stubled upon multiple difficulties while doing the hardware and firmware setup, that I resolved for most of them, but one due to a missunderstanding of our GSM Module (details below).
+
+Working without a screen was the main problem
 
