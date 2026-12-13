@@ -42,6 +42,7 @@ flowchart LR
 
 ### How it works
 When powered on, the PhotoTrap launches photo-trap.py, which takes the photos with motion-detection, sends the SMS and posts them on the discord webhook. Pressing the second button starts a Flask server hosting the photo managment page.
+
 flowchart TD
     A([Waiting]) --> B{Motion?}
     B -->|no| A
@@ -61,12 +62,12 @@ We started the project early on, but we had a long period of getting the project
 
 ### Conclusions
 
-##### Comparisons with camera traps on the market
+Brief comparison with camera traps on the market
 
 While it is difficult to beat the market photo traps in terms of price with the existence of platforms like AliExpress, we still managed to add some features that aren't present on most of them.
 --- tableau market pt vs our pt + stats si on en a ---
 
-##### Challenges
+### Challenges
 
 I stubled upon multiple difficulties while doing the hardware and firmware setup, that I resolved for most of them, but one due to a missunderstanding of our GSM Module (details below).
 
