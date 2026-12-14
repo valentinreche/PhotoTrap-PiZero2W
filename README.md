@@ -69,7 +69,10 @@ While it is difficult to beat the market photo traps in terms of price with the 
 
 ### Challenges
 
-I stubled upon multiple difficulties while doing the hardware and firmware setup, that I resolved for most of them, but one due to a missunderstanding of our GSM Module (details below).
+I stubled upon multiple difficulties while doing the hardware and firmware setup, that I resolved for most of them, but one, due to a missunderstanding of our GSM Module (details below).
 
-Working without a screen was the main problem
+Working without a screen was the main problem, as we purposefully chose Raspberry Pi OS Lite (the Legacy 32-bit version, Bookworm) for being the lowest size and battery consumption os the choice, and not including a desktop display, which would have considerably increased the battery cost. Our only way to connect to the pi (to send python files, get the photos to view them, etc) was through SSH, with the Pi and laptop on the same network. The school Wi-Fi required a login, so the Pi couldn't connect to it so we used a phone hotspot. Back then, we didn't know the hotspot could change the Pi's IP (and that iPhone would hide it), so we had to reinstall the OS, the first times. Our code was saved locally, but reinstalling the OS and the libraries was a waste of time. We later switched to a laptop hotspot, which stayed stable.
+
+
+
 
