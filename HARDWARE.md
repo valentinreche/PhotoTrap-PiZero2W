@@ -82,6 +82,8 @@ These are the three files used for the PhotoTrap's Firmware.
 - [phototrap-server.py](code/phototrap-server.py)
 - [phototrap-button.py](code/phototrap-button.py)
 
+The [index.html](code/index.html) and [trash.html](code/trash.html) files are the templates for the server
+
 The last thing left to do is to make the files start automatically at boot.
 
 Create `/etc/systemd/system/phototrap.service`:
