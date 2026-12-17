@@ -18,11 +18,28 @@ This is a complete installation guide, if you want to do it on your own.
 | Waterproof box, seals, straps | Enclosure of all the components | <img src="images/Waterproof Electronic Box.png" width="120"> |
 | Dupont Cables | Linking the components together (mostly the sensor and the Pi) | <img src="images/Dupont Cables.png" width="120"> |
 
-The photos n the table don't always represent the exact version used in the project, but always a very similar one.
+The photos on the table don't always represent the exact version used in the project, but always a very similar one.
 
 > Below are the steps on how to configure the Pi like I did, but it's not bound to a single OS or a single code version. The choices are made to fit an optimal functioning state, by taking away what is useless (like a desktop interface on the OS)
 
-## 2. Installing Raspberry Pi OS
+## 2. Wiring
+
+The pin numbers below are the Raspberry Pi's 40-pin header
+| Component wire | Raspberry Pi | Physical pin |
+| --- | --- | --- |
+| PIR VCC | 5V | 2 |
+| PIR GND | GND | 6 |
+| PIR OUT | GPIO17 | 11 |
+| Momentary button, switch wire 1 | GPIO27 | 13 |
+| Momentary button, switch wire 2 | GND | 14 |
+| Momentary button, LED (+) | GPIO26 | 37 |
+| Momentary button, LED (-) | GND | 39 |
+
+The momentary pigtail button has four wires: two for the switch and two for its built-in LED, so you have to check which pair is which.
+The latching pigtail button acts as the main power switch, it is soldered in series on the +5V wire of the USB-A to Micro-USB cable. Insulating the joints with heat-shrink tubing is very important.  
+The GSM Module is a Hat stacked on top of the PI, so it takes all the pin spots. For that, just solder the other cables directly under the Pi.
+
+## 3. Installing Raspberry Pi OS
 
 1. Using Raspberry Pi Imager, flash the SD card by choosing Raspberry Pi Zero 2 W and Raspberry Pi OS (Legacy, 32-bit) Lite (Bookworm). 
 2. In the settings, enable SSH, set hostname, username, password and a Wi-Fi connection or Hotspot connection.
@@ -77,6 +94,9 @@ Description=Photo trap capture
 User=<user>
 WorkingDirectory=/home/<user>/phototrap
 ExecStart=/usr/bin/python3 phototrap.py
+
+Restart=on-failure
+RestartSec=5
 
 [Install]
 WantedBy=multi-user.target
