@@ -13,8 +13,6 @@ It takes day and night photos from motion activation, and lets you get them with
 - SMS report with the number of photos every 10 minutes (SIM card required)
 - Storage limited only by the SD card size (the local web page is working successfully with 2000+ photos)
 
-> Add photo of dog and garden + other true photos from the forest from Huisserie 
-
 ## Context
 
 This project started as a PST (Scientific and Technical Project) during my second year at ESIEA, in a team of 4. I decided to keep a trace of what we did and push it further on my own. The goal was to build a camera trap from scratch, with at least one feature that stands out. It was the first year the school proposed this subject, and we were the only team on it.
@@ -58,7 +56,7 @@ A missing SIM card or internet connection does not stop the capture: the message
 
 ** Choosing the GSM module. ** It was our first time using one, and we assumed they were all similar. When ordering the GSM module, we did not think about needing an internet connection, so the one we chose only supports 2G, which is not enough to give remote access to the web page obviously, so the photos are only reachable from the local network. Sending the photos to an online service over 2G would have been too slow and unreliable, especially as 2G is being phased out in France. By the time we understood this, it was too late for us to order another module, so we rethought the feature.
 
-> Gantt figure on my other pc
+> Gantt figure
 
 ## Limitations and potential upgrades
 
