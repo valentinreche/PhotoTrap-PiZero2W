@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trash — PhotoTrap</title>
+  <style>
+    :root {
+      --bg: #0e0a0a; --surface: #161111; --card: #1d1616;
+      --border: #2b1e1e; --accent: #f87171; --ok: #4ade80;
+      --text: #fde8e8; --muted: #6b7280;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Courier New', monospace; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    header { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 20px; display: flex; align-items: center; gap: 16px; height: 52px; }
+    .logo { font-size: 13px; letter-spacing: .15em; color: var(--accent); text-transform: uppercase; }
+    .logo span { color: var(--muted); }
+    .spacer { flex: 1; }
+    .badge { font-size: 11px; color: var(--muted); background: var(--card); border: 1px solid var(--border); padding: 3px 10px; border-radius: 20px; }
+    .badge b { color: var(--accent); }
+    header a { font-size: 12px; color: var(--muted); text-decoration: none; border: 1px solid var(--border); padding: 4px 12px; border-radius: 6px; transition: color .2s, border-color .2s; }
+    header a:hover { color: var(--ok); border-color: var(--ok); }
+
+    .toolbar { display: flex; align-items: center; gap: 10px; padding: 10px 20px; background: var(--surface); border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+    .sel-info { font-size: 12px; color: var(--accent); min-width: 140px; }
+    .toolbar button { font-family: 'Courier New', monospace; font-size: 12px; background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 6px 14px; border-radius: 6px; cursor: pointer; transition: all .15s; }
+    .toolbar button:hover:not(:disabled) { border-color: var(--ok); color: var(--ok); }
+    .toolbar button:disabled { opacity: .35; cursor: default; }
+    .toolbar button.danger:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .sel-all { font-size: 11px; color: var(--muted); background: none !important; border: none !important; cursor: pointer; text-decoration: underline; font-family: 'Courier New', monospace; padding: 0 !important; }
+    .sel-all:hover { color: var(--ok) !important; }
+
+    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; padding: 16px 20px; }
+    .card { position: relative; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; cursor: pointer; background: var(--card); transition: border-color .15s; aspect-ratio: 4/3; }
+    .card:hover { border-color: #4a2d2d; }
+    .card.selected { border-color: var(--accent); background: rgba(248,113,113,.1); }
+    .card img, .card video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; filter: grayscale(30%); }
+    .card video { background: #000; }
+    .overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.7) 0%, transparent 55%); opacity: 0; transition: opacity .2s; pointer-events: none; }
+    .card:hover .overlay, .card.selected .overlay { opacity: 1; }
+    .meta { position: absolute; bottom: 0; left: 0; right: 0; padding: 6px 8px; font-size: 10px; color: #ccc; pointer-events: none; }
+    .meta .fname { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .meta .finfo { color: var(--muted); }
+    .check { position: absolute; top: 7px; right: 7px; width: 20px; height: 20px; border: 2px solid rgba(255,255,255,.4); border-radius: 4px; background: rgba(0,0,0,.4); display: flex; align-items: center; justify-content: center; transition: all .15s; }
+    .card.selected .check { background: var(--accent); border-color: var(--accent); }
+    .checkmark { display: none; color: #fff; font-size: 12px; font-weight: bold; }
+    .card.selected .checkmark { display: block; }
+    .vbadge { position: absolute; top: 7px; left: 7px; background: rgba(0,0,0,.6); border: 1px solid rgba(255,255,255,.2); color: #fff; font-size: 9px; padding: 2px 6px; border-radius: 3px; }
+
+    .empty { grid-column: 1/-1; text-align: center; padding: 80px 20px; color: var(--muted); font-size: 13px; }
+
+    .lightbox { display: none; position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,.93); align-items: center; justify-content: center; flex-direction: column; }
+    .lightbox.open { display: flex; }
+    .lightbox img, .lightbox video { max-width: 90vw; max-height: 85vh; object-fit: contain; border-radius: 4px; }
+    .lb-close { position: absolute; top: 16px; right: 20px; background: none; border: none; color: var(--muted); font-size: 28px; cursor: pointer; }
+    .lb-close:hover { color: var(--text); }
+    .lb-name { margin-top: 12px; font-size: 11px; color: var(--muted); }
+
+    .toasts { position: fixed; bottom: 20px; right: 20px; z-index: 300; display: flex; flex-direction: column; gap: 8px; }
+    .toast { background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--ok); color: var(--text); padding: 10px 16px; border-radius: 6px; font-size: 12px; animation: slideIn .2s ease; }
+    .toast.err { border-left-color: var(--accent); }
+    @keyframes slideIn { from { opacity:0; transform:translateX(20px); } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🗑 Trash<span> — PhotoTrap</span></div>
+  <div class="spacer"></div>
+  <div class="badge"><b>{{ media|length }}</b> files</div>
+  <a href="/">← Gallery</a>
+</header>
+
+<div class="toolbar">
+  <span class="sel-info" id="selInfo">No selection</span>
+  <button class="sel-all" onclick="toggleAll()">Select all</button>
+  <button id="btnDl" onclick="downloadSel()" disabled>⬇ Download</button>
+  <button id="btnRestore" onclick="restoreSel()" disabled>↩ Restore</button>
+  <button id="btnDel" class="danger" onclick="deleteSel()" disabled>✕ Delete permanently</button>
+</div>
+
+<div class="gallery" id="gallery">
+  {% if media %}
+    {% for f in media %}
+    <div class="card {{ 'is-video' if f.is_video else 'is-image' }}" data-name="{{ f.name }}" onclick="cardClick(event,this)">
+      {% if f.is_video %}
+        <video src="/trash-media/{{ f.name }}" preload="none"></video>
+        <div class="vbadge">VID</div>
+      {% else %}
+        <img src="/trash-media/{{ f.name }}" loading="lazy" alt="{{ f.name }}">
+      {% endif %}
+      <div class="overlay"></div>
+      <div class="meta">
+        <div class="fname">{{ f.name }}</div>
+        <div class="finfo">{{ f.size }} · {{ f.date }}</div>
+      </div>
+      <div class="check"><span class="checkmark">✓</span></div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="empty">✨<br><br>The trash is empty.</div>
+  {% endif %}
+</div>
+
+<div class="lightbox" id="lb" onclick="closeLb(event)">
+  <button class="lb-close" onclick="document.getElementById('lb').classList.remove('open')">×</button>
+  <div id="lbContent"></div>
+  <div class="lb-name" id="lbName"></div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<script>
+  const sel = new Set();
+
+  function cardClick(e, card) {
+    if (e.detail === 2) { openLb(card); return; }
+    sel.has(card.dataset.name)
+      ? (sel.delete(card.dataset.name), card.classList.remove('selected'))
+      : (sel.add(card.dataset.name),    card.classList.add('selected'));
+    updateBar();
+  }
+
+  function toggleAll() {
+    const cards = [...document.querySelectorAll('.card')];
+    const allSel = cards.every(c => c.classList.contains('selected'));
+    cards.forEach(c => allSel
+      ? (sel.delete(c.dataset.name), c.classList.remove('selected'))
+      : (sel.add(c.dataset.name),    c.classList.add('selected')));
+    updateBar();
+  }
+
+  function updateBar() {
+    const n = sel.size;
+    document.getElementById('selInfo').textContent = n ? `${n} selected` : 'No selection';
+    ['btnDl','btnRestore','btnDel'].forEach(id => document.getElementById(id).disabled = !n);
+  }
+
+  async function restoreSel() {
+    const files = [...sel];
+    const r = await fetch('/api/restore', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({files}) });
+    const d = await r.json();
+    d.restored.forEach(name => { document.querySelector(`.card[data-name="${CSS.escape(name)}"]`)?.remove(); sel.delete(name); });
+    toast(`${d.restored.length} file(s) restored`);
+    updateBar();
+  }
+
+  async function deleteSel() {
+    if (!confirm(`Permanently delete ${sel.size} file(s)? This cannot be undone.`)) return;
+    const files = [...sel];
+    const r = await fetch('/api/delete', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({files}) });
+    const d = await r.json();
+    d.deleted.forEach(name => { document.querySelector(`.card[data-name="${CSS.escape(name)}"]`)?.remove(); sel.delete(name); });
+    toast(`${d.deleted.length} file(s) deleted`);
+    updateBar();
+  }
+
+  async function downloadSel() {
+    const files = [...sel];
+    toast(`Preparing ${files.length} file(s)…`);
+    const r = await fetch('/api/download', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({files, folder:'trash'}) });
+    const blob = await r.blob();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    const cd = r.headers.get('Content-Disposition') || '';
+    const m = cd.match(/filename="?([^"]+)"?/);
+    a.download = m ? m[1] : (files.length === 1 ? files[0] : 'phototrap.zip');
+    a.click();
+  }
+
+  function openLb(card) {
+    const name = card.dataset.name;
+    const isVid = card.classList.contains('is-video');
+    document.getElementById('lbContent').innerHTML = isVid
+      ? `<video src="/trash-media/${name}" controls autoplay style="max-width:90vw;max-height:85vh"></video>`
+      : `<img src="/trash-media/${name}" alt="${name}">`;
+    document.getElementById('lbName').textContent = name;
+    document.getElementById('lb').classList.add('open');
+  }
+
+  function closeLb(e) {
+    if (e.target === document.getElementById('lb')) {
+      document.getElementById('lb').classList.remove('open');
+      document.getElementById('lbContent').innerHTML = '';
+    }
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') document.getElementById('lb').classList.remove('open');
+  });
+
+  function toast(msg, err=false) {
+    const el = document.createElement('div');
+    el.className = 'toast' + (err ? ' err' : '');
+    el.textContent = msg;
+    document.getElementById('toasts').appendChild(el);
+    setTimeout(() => el.remove(), 3000);
+  }
+</script>
+</body>
+</html>
