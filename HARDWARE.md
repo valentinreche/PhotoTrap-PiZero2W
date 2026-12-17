@@ -65,8 +65,6 @@ Theses are the three files used for the PhotoTrap's Firmware.
 [phototrap-server.py](code/phototrap-server.py)
 [phototrap-button.py](code/phototrap-button.py)
 
-Some modifications are required on the python files, follow the instruction at the begging of the files.
-
 The last thing left to do is to make the files execute instantly when the Pi is turned On.
 
 Create `/etc/systemd/system/phototrap.service`:
@@ -85,12 +83,13 @@ WantedBy=multi-user.target
 ```
 On the code above, replace <user> by your user name, in User= and WorkingDirectory =
 Do the same for phototrap-server.py and phototrap-button.py, by just replacing the names inside the service, and for the service name. For button service, change User=root
-
+Only phototrap-button.service is enabled at boot. When the Pi powers on, phototrap.service and phototrap-server.service stay stopped until you press the button on GPIO 27.
 
 ```bash
 sudo systemctl daemon-reload
 sudo systemctl enable --now phototrap-button.service
 ```
+
 > The server's web page is accessible at `http://<pi-ip-address>:8001`.
 
 
