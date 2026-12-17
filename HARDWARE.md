@@ -9,7 +9,7 @@ This is a complete installation guide, if you want to do it on your own.
 | HC-SR501 PIR Sensor | Motion Detection | <img src="images/HC-SR501 PIR Sensor.png" width="120"> |
 | OV5647 5MP Raspberry Pi Camera Module with IR add-on | Image Capture | <img src="images/OV5647 5MP Raspberry Pi Camera Module.png" width="120"> |
 | SIM800C GSM Module Hat | SMS (SIM800C is 2G only: no pratical internet) | <img src="images/SIM800C GSM Module Hat.png" width="120"> |
-| Momentary Pigtail Button | Web server On/Off | <img src="images/Momentary Pigtail Button.png" width="120"> |
+| Momentary Pigtail Button with built-in LED| Web server On/Off | <img src="images/Momentary Pigtail Button.png" width="120"> |
 | Latching Pigtail Button | Power On/Off | <img src="images/Latch Pigtail Button.png" width="120"> |
 | 50,000 mAh battery | Power Source | <img src="images/50000mAh Battery.png" width="120"> |
 | 128 GB microSD card | OS and photo storage | <img src="images/128GB SD Card.png" width="120"> |
@@ -83,11 +83,11 @@ WantedBy=multi-user.target
 ```
 In the file above, replace '<user>' with user name, in User= and WorkingDirectory=
 Do the same for phototrap-server.py and phototrap-button.py, by just replacing the names inside the service, and for the service name. For button service, change User=root
-Only phototrap-button.service is enabled at boot. When the Pi powers on, phototrap.service and phototrap-server.service stay stopped until you press the button on GPIO 27.
+phototrap.service and phototrap-button.service start at boot. phototrap-server.service is started and stopped with the button, and the button's LED shows its state.
 
 ```bash
 sudo systemctl daemon-reload
-sudo systemctl enable --now phototrap-button.service
+sudo systemctl enable --now phototrap.service phototrap-button.service
 ```
 
 > The server's web page is accessible at `http://<pi-ip-address>:8001`.
