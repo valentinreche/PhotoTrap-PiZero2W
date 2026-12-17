@@ -6,7 +6,6 @@ BUTTON_PIN = 27
 LED_PIN = 26
 
 SERVICES = [
-    "phototrap.service",
     "phototrap-server.service"
 ]
 
