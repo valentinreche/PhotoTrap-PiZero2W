@@ -84,7 +84,8 @@ ExecStart=/usr/bin/python3 phototrap.py
 WantedBy=multi-user.target
 ```
 On the code above, replace <user> by your user name, in User= and WorkingDirectory =
-Do the same for phototrap-server.py and phototrap-button.py, by just replacing the names. For button service, change User=root
+Do the same for phototrap-server.py and phototrap-button.py, by just replacing the names inside the service, and for the service name. For button service, change User=root
+
 
 ```bash
 sudo systemctl daemon-reload
