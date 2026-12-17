@@ -56,7 +56,7 @@ A missing SIM card or internet connection does not stop the capture: the message
 
 ** Choosing the GSM module. ** It was our first time using one, and we assumed they were all similar. When ordering the GSM module, we did not think about needing an internet connection, so the one we chose only supports 2G, which is not enough to give remote access to the web page obviously, so the photos are only reachable from the local network. Sending the photos to an online service over 2G would have been too slow and unreliable, especially as 2G is being phased out in France. By the time we understood this, it was too late for us to order another module, so we rethought the feature.
 
-> Gantt figure
+> Incoming: Gantt Figure
 
 ## Limitations and potential upgrades
 
@@ -64,7 +64,8 @@ A missing SIM card or internet connection does not stop the capture: the message
 - **Photo sorting.** This is actually something that was thought about at the beginning. An animal sitting still can produce multiples near identical photos, while only one or two are sufficient. An algorithm could group them or remove them based on a setting page for example. The algorithm could also just sort the photos by subject taken, or if no animal is in the photo. I tried an existing detection model on a few images, it detects animals but does not name them properly. It is not part of the device yet.
 - **Remote server start.** SMS or LoRa systems could be created, rather than walking up to the trap to press the button.
 - **Application.** Putting every feature under a unique application could be better than having just raw SMS and Discord notification. With that, could be added some settingss like starting the server from a distance (just like above), displaying the phototrap's battery or storage fill-up percentage.
-> Add photo of the hitboxes
+
+> Incoming: Photos of the detection boxes tests
 
 ## Conclusions
 
