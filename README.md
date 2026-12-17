@@ -76,4 +76,4 @@ Presented at the school's public exhibition, the project got a 17/20 from the ju
 
 ## More
 
->This project is licensed under the MIT License. See [LICENSE](LICENSE] for details.
+>This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
