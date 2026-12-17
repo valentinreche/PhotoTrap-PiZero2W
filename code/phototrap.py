@@ -1,5 +1,5 @@
 # Change the value of PHONE to your phone number (the one receiving the notifications)
-# Change the value of WEBHOOK_URL to one of your server's webhook, tutorial : https://support.discord.com/hc/en-us/articles/228383668-Intro-to-Webhooks
+# Change the value of WEBHOOK_URL to one of your server's webhooks, tutorial: https://support.discord.com/hc/en-us/articles/228383668-Intro-to-Webhooks
 
 import RPi.GPIO as GPIO
 import time
@@ -10,7 +10,7 @@ import requests
 import serial
 
 PIR_PIN = 17
-COOLDOWN = 0.5 # Change this for photo cooldown with care, the pi and the camera needs time to process the photo and save it
+COOLDOWN = 0.5 # Change this for photo cooldown with care: the Pi and the camera needs time to process the photo and save it
 SAVE_DIR = "media"
 
 WEBHOOK_URL = "https://discord.com/api/webhooks/XXXX"
@@ -23,7 +23,7 @@ photo_count = 0
 last_trigger = 0
 last_sms_time = time.time()
 
-# SMS Photo Block
+# SMS Block
 def send_sms(text):
     try:
         gsm.write(b'AT+CMGF=1\r')
@@ -92,9 +92,9 @@ try:
                     "-o", filename,
                     "--width", "1920", # Output image width
                     "--height", "1080", # Output image height
-                    "--shutter", "10000", # Exposure time in microsecconds (high = brighter and more motion blur, lower = darker and sharper)
+                    "--shutter", "10000", # Exposure time in microseconds (high = brighter and more motion blur, lower = darker and sharper)
                     "--gain", "1.5", # Signal amplification multiplier (for light level too) (higher = brighter image with more noise)
-                    "--quality", "95" # JPEG Compression qauality (higher = better details and larger file size). I chose 95 due to it being very close to 100 in quality, but alot less in file size.
+                    "--quality", "95" # JPEG Compression quality (higher = better details and larger file size). I chose 95 due to it being very close to 100 in quality, but a lot less in file size.
                 ])
 
                 photo_count += 1
@@ -107,8 +107,8 @@ try:
                     time.sleep(0.05)
 
 
-        # SMS every X amout of time
-        if time.time() - last_sms_time >= 600 : # 10 minutes here (for jury demonstration purpose, change it's value for a real life application)
+        # SMS every X amount of time
+        if time.time() - last_sms_time >= 600 : # 10 minutes here (for jury demo, change its value for a real-world use)
 
             message = f"{photo_count} photos taken since last report"
 
