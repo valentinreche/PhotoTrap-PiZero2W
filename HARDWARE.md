@@ -82,7 +82,7 @@ ExecStart=/usr/bin/python3 phototrap.py
 WantedBy=multi-user.target
 ```
 In the file above, replace '<user>' with user name, in User= and WorkingDirectory=
-Do the same for phototrap-server.py and phototrap-button.py, by just replacing the names inside the service, and for the service name. For button service, change User=root
+Do the same for phototrap-server.py and phototrap-button.py, by just replacing the names inside the service, and for the service name. For button service, change User=root.  
 phototrap.service and phototrap-button.service start at boot. phototrap-server.service is started and stopped with the button, and the button's LED shows its state.
 
 ```bash
