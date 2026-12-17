@@ -81,7 +81,7 @@ ExecStart=/usr/bin/python3 phototrap.py
 [Install]
 WantedBy=multi-user.target
 ```
-In the file above, replace <user> with user name, in User= and WorkingDirectory=
+In the file above, replace '<user>' with user name, in User= and WorkingDirectory=
 Do the same for phototrap-server.py and phototrap-button.py, by just replacing the names inside the service, and for the service name. For button service, change User=root
 Only phototrap-button.service is enabled at boot. When the Pi powers on, phototrap.service and phototrap-server.service stay stopped until you press the button on GPIO 27.
 
